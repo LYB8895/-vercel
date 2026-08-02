@@ -1,0 +1,35 @@
+﻿使用方法
+
+1. 把要部署的项目文件夹，直接拖到这个 bat 文件上，然后松开鼠标。
+2. 黑色窗口会自动运行，第一次会安装工具并登录。
+3. 部署完成后会自动打开新网址。
+
+默认安全策略
+
+- GitHub 仓库默认创建为 private（私有），不会公开你的代码。
+- 部署前会自动扫描 .env、*.pem、*.key、私钥、Token 等敏感文件，发现就会停止。
+- 如果文件夹已有其他 Git 历史或 remote，会先要求确认。
+
+可选配置 .vercel-deploy
+
+在项目文件夹里创建 .vercel-deploy 文件，每行一个配置：
+
+  RepoName=my-project
+  VercelProjectName=my-project
+  Visibility=private
+  GitHubOrg=my-company
+  VercelScope=my-team
+  Force=no
+  OpenBrowser=yes
+
+说明：
+- Visibility 可选 private 或 public。public 会把代码公开，商用请保持 private。
+- GitHubOrg 用于把仓库建到公司组织下，不填则使用当前 GitHub 个人账号。
+- VercelScope 用于指定 Vercel 团队，不填则使用当前账号。
+- Force=yes 可跳过 public 仓库和已有 Git 历史的确认，不建议日常使用。
+- OpenBrowser=no 可关闭部署后自动打开浏览器。
+
+注意事项
+
+- 项目文件夹里必须有 index.html（或 index.htm），否则部署后网址会打不开。
+- 不要把 .env、私钥、数据库密码、API Token 放进项目；脚本会自动阻止这类文件被部署。
